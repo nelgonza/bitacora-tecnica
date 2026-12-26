@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cpu-lab
+  namespace: startupboost-lab
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: cpu-lab
+
+  template:
+    metadata:
+      labels:
+        app: cpu-lab
+
+    spec:
+      containers:
+      - name: cpu-lab
+
+        image: busybox
+
+        command:
+        - sh
+        - -c
+        - |
+          echo "Inicio";
+          for i in $(seq 1 10000000); do :; done;
+          sleep 3600
+
+        resources:
+          requests:
+            cpu: 90m
+            memory: 64Mi
+          limits:
+            cpu: 500m
+            memory: 256Mi

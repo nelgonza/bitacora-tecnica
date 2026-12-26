@@ -1,0 +1,36 @@
+Comando para ver en plantalla el resultado de un comando cada segundo en Linux.
+Puedes usar un bucle `while` en combinación con el comando que deseas ejecutar. Por ejemplo, si quieres ver el resultado del comando `kubectl get po -n startupboost-lab` cada segundo, puedes usar el siguiente script:
+
+while true; do
+  date
+  kubectl get po -n startupboost-lab
+  echo "======================================"
+  sleep 1
+done
+
+======================================================================================================================================================================
+
+Comando para ver los pods del mas reciente al mas antiguo en Kubernetes.
+Puedes usar el comando `kubectl get pods` con la opción `--sort-by` para ordenar los pods por la columna de tiempo de creación. Por ejemplo, para ver los pods en el namespace `startupboost-lab` del más reciente al más antiguo, puedes usar el siguiente comando:
+
+- kubectl get pods -n startupboost-lab --sort-by=.metadata.creationTimestamp
+
+=======================================================================================================================================================================
+
+Comando para ver los pods del mas nuevo al mas antiguo en Kubernetes.
+Puedes usar el comando `kubectl get pods` con la opción `--sort-by` para ordenar los pods por la columna de tiempo de creación. Por ejemplo, para ver los pods en el namespace `startupboost-lab` del más nuevo al más antiguo, puedes usar el siguiente comando:                                                                                               
+
+- kubectl get pods -n startupboost-lab --sort-by=.metadata.creationTimestamp | tac   
+
+========================================================================================================================================================================
+
+Proecedimiento para eliminar todos los pods de un deployments en particular en Kubernetes.
+Para eliminar todos los pods de un deployment en particular, puedes usar el siguiente procedimiento:
+1. Identifica el nombre del deployment y el namespace en el que se encuentra. Por ejemplo, supongamos que el deployment se llama `frontend` y está en el namespace `startupboost-lab`.
+2. Ejecuta el siguiente comando para identificar el label del deployment:
+   - kubectl get deployment frontend -n startupboost-lab -o jsonpath='{.spec.selector.matchLabels}'
+   - kubectl get deploy -n  skillfullers  deployment-node-balancer  --show-labels 
+3. Una vez que tengas el label, puedes eliminar todos los pods asociados a ese deployment usando el siguiente comando:
+    - kubectl get pods -n startupboost-lab -l <label_key>=<label_value>
+    - kubectl delete pods -n startupboost-lab -l <label_key>=<label_value>
+    
