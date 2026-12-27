@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+
+metadata:
+  name: default
+  namespace: argocd
+
+spec:
+  description: Proyecto para laboratorio GitOps con Nginx
+
+  sourceRepos:
+    - https://github.com/nelgonza/bitacora-tecnica.git
+
+  destinations:
+    - namespace: default
+      server: https://kubernetes.default.svc
+
+  clusterResourceWhitelist: []
+
+  namespaceResourceWhitelist:
+    - group: apps
+      kind: Deployment
+    - group: ""
+      kind: Service
